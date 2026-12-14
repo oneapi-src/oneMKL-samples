@@ -144,7 +144,7 @@ BlackScholes<DATA_TYPE>::~BlackScholes()
 template<typename DATA_TYPE>
 void BlackScholes<DATA_TYPE>::run()
 {
-    std::printf("%s Precision Black&Scholes Option Pricing version %d.%d running on %s using DPC++, workgroup size %d, sub-group size %d.\n",
+    std::printf("%s Precision Black-Scholes Option Pricing version %d.%d running on %s using DPC++, workgroup size %d, sub-group size %d.\n",
         sizeof(DATA_TYPE) > 4 ? "Double" : "Single", MAJOR, MINOR, black_scholes_queue->get_device().get_info<sycl::info::device::name>().c_str(), wg_size, sg_size);
 
     std::printf("Compiler Version: %s, LLVM %d.%d based.\n", __VERSION__, __clang_major__, __clang_minor__);
