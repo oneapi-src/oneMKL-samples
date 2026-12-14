@@ -66,7 +66,7 @@ void run()
 
         constexpr int rand_seed = 777;
         constexpr std::size_t local_size = 256;
-        const std::size_t global_size = (num_options * local_size) / ITEMS_PER_WORK_ITEM; // It requires num_options be divisible by ITEMS_PER_WORK_ITEM
+        const std::size_t global_size = (num_options * local_size) / ITEMS_PER_WORK_ITEM; // It requires num_options to be divisible by ITEMS_PER_WORK_ITEM
         const int block_n = path_length / (local_size * VEC_SIZE);
 
         timer tt{};
@@ -98,7 +98,7 @@ void run()
 
         std::size_t n_states = global_size;
 
-        // initialization needs only on first step
+        // initialization is needed only on the first step
         auto deleter = [my_queue](auto* ptr) {sycl::free(ptr, my_queue);};
         auto rng_states_uptr = std::unique_ptr<EngineTypeDevice, decltype(deleter)>(sycl::malloc_device<EngineTypeDevice>(n_states, my_queue), deleter);
         auto* rng_states = rng_states_uptr.get();
@@ -117,7 +117,7 @@ void run()
         })
         .wait_and_throw();
 
-        // main cycle
+        // main loop
         for (int i = 0; i < num_iterations; i++)
         {
             tt.start();

@@ -116,7 +116,7 @@ void Binomial<DATA_TYPE>::body() {
                 slm_call[wg_size] = (d > 0) ? d : 0;
               }
 
-              // Start at the final tree time step nodes(leaves) and walk
+              // Start at the final tree time step nodes (leaves) and walk
               // backwards to calculate the call option price.
               for (int i = num_steps; i > 0; i--) {
                 // Give and get "next block's local_call[j+1]" (local_call[0] in
@@ -162,7 +162,7 @@ void Binomial<DATA_TYPE>::run() {
                   .c_str());
   std::printf("Build Time      : %s %s\n", __DATE__, __TIME__);
   std::printf("Input Dataset   : %d\n", opt_n);
-  std::printf("Pricing %d Options with time step of %d.\n", opt_n, num_steps);
+  std::printf("Pricing %d Options with %d time steps.\n", opt_n, num_steps);
   fflush(stdout);
   std::printf("Cold iteration.\n");
   fflush(stdout);

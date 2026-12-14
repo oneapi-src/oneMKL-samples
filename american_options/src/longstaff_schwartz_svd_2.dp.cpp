@@ -1441,7 +1441,7 @@ int main(int argc, char **argv) try {
   else
     price = binomial_tree(num_timesteps, PayoffCall(K), dt, S0, r, sigma);
 
-  printf("Binonmial             : %.8lf\n", price);
+  printf("Binomial              : %.8lf\n", price);
 
   if( price_put )
     price = black_scholes_merton_put(T, K, S0, r, sigma);
@@ -1455,6 +1455,8 @@ int main(int argc, char **argv) try {
   float elapsed_time = 0.0f;
   elapsed_time = std::chrono::duration<float, std::milli>(stop_ct1 - start_ct1).count();
   printf("Elapsed time          : %.3fms\n", elapsed_time / num_runs);
+  // One option is priced per run; elapsed_time is in milliseconds.
+  printf("Bandwidth             : %.3f options/s\n", num_runs * 1000.0 / elapsed_time);
   printf("==============\n");
 
   // Release the GPU memory.
