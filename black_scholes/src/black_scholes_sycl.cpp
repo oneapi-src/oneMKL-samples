@@ -7,7 +7,7 @@
 #include<cstdio>
 
 #if !SYCL_LANGUAGE_VERSION
-#error "SYCL is not enabled""
+#error "SYCL is not enabled"
 #endif
 
 #include <iostream>
